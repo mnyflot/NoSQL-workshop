@@ -1,0 +1,16 @@
+id,name,customer_id,start_year
+1,Ny nettbank,1,2023
+2,Mobilbank,1,2024
+3,Svindeldeteksjon,1,2025
+4,Kundeplattform,1,2022
+5,Lånesøknad,1,2025
+6,Digital byggesak,5,2023
+7,Innbyggerportal,5,2024
+8,Skoleskyss,5,2025
+9,Datadeling,5,2026
+10,Skadeoppgjør,3,2023
+11,Prismotor,3,2024
+12,Kundeservice-chat,3,2025
+13,Strømportal,2,2024
+14,Nettanalyse,2,2025
+15,Ruteoptimering,4,2024

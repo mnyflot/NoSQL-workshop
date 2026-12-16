@@ -1,0 +1,21 @@
+id,name,category
+1,Kotlin,Språk
+2,Java,Språk
+3,TypeScript,Språk
+4,Python,Språk
+5,Go,Språk
+6,Rust,Språk
+7,C#,Språk
+8,Spring Boot,Rammeverk
+9,React,Rammeverk
+10,PostgreSQL,Database
+11,MongoDB,Database
+12,Neo4j,Database
+13,Elasticsearch,Database
+14,Kafka,Plattform
+15,Kubernetes,Plattform
+16,Terraform,Plattform
+17,AWS,Sky
+18,Azure,Sky
+19,GCP,Sky
+20,Figma,Design

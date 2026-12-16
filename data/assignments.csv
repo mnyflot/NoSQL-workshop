@@ -1,0 +1,52 @@
+consultant_id,project_id,role
+1,1,Utvikler
+2,1,Utvikler
+3,1,Designer
+4,1,Tech lead
+1,5,Tech lead
+5,5,Dataingeniør
+6,5,Utvikler
+6,2,Utvikler
+7,2,Utvikler
+8,2,Tech lead
+7,3,Utvikler
+9,3,Tech lead
+10,3,Utvikler
+11,3,Utvikler
+8,4,Utvikler
+16,4,Tech lead
+17,4,Designer
+15,6,Designer
+18,6,Utvikler
+19,6,Utvikler
+20,6,Plattformingeniør
+3,7,Designer
+12,7,Arkitekt
+15,7,Designer
+29,7,Utvikler
+12,8,Arkitekt
+21,8,Utvikler
+22,8,Dataingeniør
+10,9,Utvikler
+20,9,Plattformingeniør
+23,9,Tech lead
+24,9,Utvikler
+2,10,Utvikler
+13,10,Tech lead
+28,10,Utvikler
+11,11,Utvikler
+13,11,Utvikler
+14,11,Utvikler
+14,12,Utvikler
+26,12,Designer
+27,12,Tech lead
+5,13,Dataingeniør
+25,13,Plattformingeniør
+28,13,Tech lead
+23,14,Dataingeniør
+25,14,Plattformingeniør
+27,14,Utvikler
+22,15,Dataingeniør
+24,15,Utvikler
+29,15,Utvikler
+30,15,Tech lead

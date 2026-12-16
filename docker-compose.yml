@@ -1,0 +1,65 @@
+# Starter alle tre databasene med samme datasett:
+#
+#   docker compose up -d       start (første gang tar det et par minutter)
+#   docker compose ps -a       se status; neo4j-seed skal stå som «Exited (0)»
+#   docker compose down -v     stopp og slett alt (neste up starter med friske data)
+#
+# Portene kan endres med miljøvariabler hvis noe annet allerede bruker dem,
+# for eksempel: PG_PORT=5434 docker compose up -d
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop
+      POSTGRES_DB: workshop
+    ports:
+      - "${PG_PORT:-5433}:5432"
+    volumes:
+      - ./seed/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h localhost: under seedingen lytter Postgres bare på socket, så denne blir grønn først når seedingen er ferdig
+      test: ["CMD-SHELL", "pg_isready -h localhost -U workshop -d workshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "${MONGO_PORT:-27018}:27017"
+    volumes:
+      - ./seed/mongo:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/workshop123
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"  # Neo4j Browser: http://localhost:7474
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p workshop123 'RETURN 1' > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 40
+      start_period: 15s
+
+  # Neo4j har ingen innebygd seeding, så denne kjører seed.cypher én gang og avslutter.
+  neo4j-seed:
+    image: neo4j:5.26-community
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    volumes:
+      - ./seed/neo4j:/seed:ro
+    entrypoint: ["cypher-shell", "-a", "bolt://neo4j:7687", "-u", "neo4j", "-p", "workshop123", "-f", "/seed/seed.cypher"]
+    restart: "no"
