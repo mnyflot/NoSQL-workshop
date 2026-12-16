@@ -12,8 +12,6 @@ Så svarer dere på de samme fire spørsmålene i alle tre. Spørsmålene blir g
 
 ## Før workshopen
 
-Gjør dette før møtet, så slipper vi å laste ned flere gigabyte over samme wifi.
-
 1. **Installer Docker.** Docker Desktop, OrbStack, Colima eller Rancher Desktop fungerer alle.
 2. **Klon repoet og last ned images:**
    ```sh
@@ -30,8 +28,6 @@ Gjør dette før møtet, så slipper vi å laste ned flere gigabyte over samme w
    ./gradlew -q sjekkOppsett
    ```
    Den skal ende med *Oppsettet virker*. Første kjøring laster ned Gradle og avhengigheter.
-
-Er du ferdig før møtet? Kjør `docker compose down -v` for å rydde opp, og `docker compose up -d` på selve dagen.
 
 ## Koble til databasene
 
